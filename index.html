@@ -1,444 +1,190 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ca">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#100d1b">
-<title>THE UNKNOWN FILE — Capítol 01</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17121f"><title>Expedient 002 · El regal desaparegut</title>
 <style>
-:root{--bg:#100d1b;--panel:#1b1629;--panel2:#241d35;--ink:#f5f0ff;--muted:#b8accb;--purple:#b78cff;--pink:#ff79c6;--green:#8ff0bd;--line:#403451;--red:#ff8d9b}
-*{box-sizing:border-box}
-[hidden]{display:none !important}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 15% 0%,#30204b 0,transparent 42%),radial-gradient(ellipse at 100% 30%,#24153a 0,transparent 35%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-button,input{font:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
-.wrap{width:min(920px,calc(100% - 32px));margin:auto;padding:30px 0 56px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
-.status{border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--green);white-space:nowrap}
-.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 8px var(--green);animation:blink 2.4s ease-in-out infinite}
-@keyframes blink{50%{opacity:.35}}
-.hero{padding:54px 0 28px;text-align:center}
-.kicker{color:var(--purple);font-weight:700;letter-spacing:.22em;font-size:.75rem}
-h1{font-size:clamp(2.2rem,7vw,4.5rem);line-height:1.02;letter-spacing:-.055em;margin:12px 0}
-h1 span{color:var(--purple);text-shadow:0 0 28px #b78cff55}
-.lead{max-width:650px;margin:18px auto;color:var(--muted);font-size:1.05rem}
-.progress{height:8px;background:#332942;border-radius:99px;overflow:hidden;margin:22px auto 0;max-width:440px}
-.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));box-shadow:0 0 14px #ff79c688;transition:width .6s cubic-bezier(.4,0,.2,1)}
-.progress-label{font-size:.78rem;color:var(--muted);margin-top:8px}
-.panel{background:linear-gradient(145deg,#211a31ee,#171322ee);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,32px);margin:18px 0;box-shadow:0 18px 55px #0004;transition:border-color .4s,box-shadow .4s,opacity .4s}
-.panel h2{margin:0;font-size:1.5rem;letter-spacing:.04em}
-.phead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.tag{font-size:.7rem;letter-spacing:.16em;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--pink)}
-.panel.solved{border-color:#4f8d6f}
-.panel.solved .tag{color:var(--green);border-color:#4f8d6f}
-.panel.locked{opacity:.55}
-.panel.locked h2{color:var(--muted)}
-.panel.locked .tag{color:var(--muted)}
-.eyebrow{font-size:.72rem;letter-spacing:.16em;color:var(--pink);font-weight:800}
-.muted{color:var(--muted)}
-.body{margin-top:12px}
-.lockmsg{margin:10px 0 0;color:var(--muted);font-size:.92rem}
-.rule{border-top:1px solid var(--line);margin:20px 0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
-.card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:15px;min-height:118px}
-.card strong{display:block;color:var(--purple);margin-bottom:7px}
-label{display:block;font-size:.9rem;font-weight:650;margin:14px 0 6px}
-input{width:100%;background:#100d1b;border:1px solid #59486f;color:var(--ink);border-radius:11px;padding:12px 13px;outline:none;font-size:16px;transition:border-color .2s,box-shadow .2s}
-input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #b78cff22}
-input[aria-invalid="true"]{border-color:var(--red);box-shadow:0 0 0 3px #ff8d9b22}
-input:disabled{opacity:.8;border-color:#4f8d6f;color:var(--green)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.btn{border:0;border-radius:11px;padding:11px 17px;font-weight:750;background:linear-gradient(100deg,#a879ef,#d18bdf);color:#160f22;transition:transform .15s,filter .2s,box-shadow .2s}
-.btn:hover:not(:disabled){filter:brightness(1.1);box-shadow:0 6px 20px #b78cff44;transform:translateY(-1px)}
-.btn:active:not(:disabled){transform:translateY(1px) scale(.98)}
-.btn.secondary{background:#302640;color:var(--ink);border:1px solid var(--line)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.feedback{min-height:26px;margin-top:12px;font-weight:650}
-.good{color:var(--green)}.bad{color:var(--red)}
-.hint{margin-top:12px;padding:12px 14px;border-left:3px solid var(--purple);background:#2a2039;border-radius:0 10px 10px 0;color:#e7dcf5}
-.fragments{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 0}
-.fragment{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:56px;padding:0 12px;border:1px solid #735a91;border-radius:13px;background:#2b2040;color:#e8d7ff;font-size:1.6rem;font-weight:900;letter-spacing:.08em;box-shadow:0 0 18px #b78cff22}
-.fragments .good{letter-spacing:.12em;font-size:.85rem;font-weight:800}
-.fragments.pop .fragment{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
-.fragments.pop .fragment:nth-child(2){animation-delay:.12s}
-.fragments.pop .fragment:nth-child(3){animation-delay:.24s}
-@keyframes pop{0%{transform:scale(.3) rotate(-8deg);opacity:0;box-shadow:0 0 0 #ff79c600}60%{box-shadow:0 0 34px #ff79c6aa}100%{transform:none;opacity:1}}
-.panel.shake{animation:shake .4s}
-@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-.panel.unlockfx{animation:unlockfx 1.4s ease-out}
-@keyframes unlockfx{0%{box-shadow:0 0 0 0 #ff79c6aa,0 18px 55px #0004;border-color:var(--pink)}100%{box-shadow:0 0 0 26px #ff79c600,0 18px 55px #0004}}
-.soundrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
-.sound{background:#261e37;border:1px solid var(--line);border-radius:14px;padding:16px 10px;color:var(--ink);text-align:center;transition:border-color .2s,transform .15s,background .2s}
-.sound:hover{border-color:var(--purple);background:#2d2342}
-.sound:active{transform:scale(.97)}
-.sound .symbol{font-size:1.8rem;display:block;color:var(--purple)}
-.sound small{display:block;color:var(--muted);margin-top:4px}
-.sound.played{border-color:var(--green);box-shadow:inset 0 0 0 1px #8ff0bd33}
-.sound.playing .symbol{color:var(--pink);animation:blink .5s linear infinite}
-.note{font-size:.85rem;color:var(--muted)}
-.final{text-align:center;border-color:#a37fd0;background:radial-gradient(ellipse at top,#6a3fa6,#2a1d42 60%,#1b1629);box-shadow:0 0 70px #b78cff55,0 18px 55px #0004}
-.final.reveal{animation:reveal 1.1s cubic-bezier(.2,.8,.2,1) both}
-@keyframes reveal{from{opacity:0;transform:translateY(30px) scale(.96);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-.final h2{font-size:clamp(2rem,7vw,3.5rem);color:#ecdcff;letter-spacing:.03em;margin:14px 0 12px;text-shadow:0 0 30px #ff79c688}
-.stamp{display:inline-block;border:1px solid #c6a4ee;border-radius:8px;padding:5px 10px;color:#ecdcff;font-size:.72rem;letter-spacing:.15em}
-.moving-bubble{display:inline-block;margin:22px auto 10px;padding:14px 26px;border-radius:30px;background:linear-gradient(120deg,rgba(183,140,255,.28),rgba(255,121,198,.3));border:1.5px solid var(--pink);color:#fff;font-weight:800;font-size:.92rem;letter-spacing:.06em;box-shadow:0 8px 28px rgba(255,121,198,.28),inset 0 0 12px rgba(183,140,255,.25);animation:floatBubble 3.2s ease-in-out infinite}
-@keyframes floatBubble{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.03)}}
-.final-art{display:block;width:min(340px,86%);height:auto;margin:22px auto 12px;border-radius:18px;border:2px solid var(--purple);box-shadow:0 12px 35px rgba(0,0,0,.45),0 0 24px rgba(183,140,255,.35)}
-.imgfail{max-width:420px;margin:22px auto 12px;padding:16px;border:1px dashed var(--purple);border-radius:14px;color:var(--muted);font-size:.9rem}
-.keep{color:var(--purple);font-weight:800;letter-spacing:.12em}
-footer{text-align:center;color:#837694;font-size:.78rem;margin-top:30px}
-.reset{margin-top:14px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:9px;padding:7px 14px;font-size:.8rem}
-.reset:hover{color:var(--ink);border-color:var(--purple)}
-dialog{background:var(--panel);color:var(--ink);border:1px solid var(--purple);border-radius:18px;padding:24px;max-width:min(420px,calc(100% - 32px));box-shadow:0 20px 70px #000a}
-dialog::backdrop{background:#0009}
-dialog h3{margin:0 0 8px}
-@media(max-width:620px){.grid{grid-template-columns:1fr}.card{min-height:auto}.soundrow{gap:7px}.sound{padding:13px 6px}.top{align-items:flex-start;flex-direction:column}.hero{padding-top:36px}.actions .btn{flex:1 1 100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <div class="top"><span>CLASSIFIED GIFT PROJECT / 001</span><span class="status"><i></i>SISTEMA ACTIU</span></div>
-  <header class="hero">
-    <div class="kicker">CAPÍTOL 01 · THE UNKNOWN FILE</div>
-    <h1>GIFT NOT <span>FOUND</span></h1>
-    <p class="lead">S'ha detectat un regal ocult. El document s'ha dividit en tres fragments protegits. Resol les proves, recupera les paraules i reconstrueix el missatge.</p>
-    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" aria-label="Progrés de la investigació" id="progress"><span id="progressBar"></span></div>
-    <div class="progress-label" id="progressLabel">0 de 3 arxius desbloquejats</div>
-  </header>
+:root{--bg:#120f18;--panel:#211a2b;--line:#574565;--text:#f8f2fb;--muted:#c8bbd1;--pink:#ef9acb;--purple:#b59aff;--gold:#f2d69a;--green:#9fe0bf;--red:#ff9eaa}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font:16px/1.6 system-ui,sans-serif;background:radial-gradient(ellipse at 50% -10%,#493252,#211829 38%,var(--bg) 75%) fixed}
+main{width:min(880px,92vw);margin:auto;padding:20px 0 64px}header{text-align:center;padding:20px 12px 22px}.kicker{text-transform:uppercase;letter-spacing:.2em;color:var(--pink);font-size:.76rem;font-weight:800}
+h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.04;margin:12px 0}h2{font-size:clamp(1.45rem,4vw,2rem);line-height:1.2;margin:5px 0 12px}h3{margin:0 0 8px}p{margin:8px 0 14px}.muted{color:var(--muted)}
+.panel{background:linear-gradient(145deg,rgba(43,34,56,.97),rgba(29,23,38,.98));border:1px solid var(--line);border-radius:22px;padding:clamp(19px,4vw,32px);box-shadow:0 18px 60px #0005;margin:16px 0}
+.tag{display:inline-block;border:1px solid #765b83;border-radius:99px;padding:5px 12px;color:#f4d8f0;font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.danger{border-color:#a34e66;color:#ffc2cb}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin:20px 0}.suspect,.evidence{background:#17131f;border:1px solid #51405f;border-radius:16px;padding:17px;margin:12px 0}.symbol{font-size:2rem}.suspect small,.number{color:var(--gold);font-size:.75rem;font-weight:900;letter-spacing:.12em}.suspect p{color:var(--muted);font-size:.92rem;margin-bottom:0}
+.progress-wrap{height:8px;background:#40364a;border-radius:20px;overflow:hidden;margin:20px 0}.progress{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--purple));transition:width .35s}
+.note{border-left:3px solid var(--pink);padding:10px 14px;background:#2a2033;border-radius:0 10px 10px 0;margin:14px 0}
+label{display:block;color:#e8dced;font-weight:650;font-size:.9rem;margin:13px 0 6px}
+input[type=text],select{display:block;width:100%;border:1px solid #695779;border-radius:11px;background:#100d16;color:white;padding:12px 13px;font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ef9acb22}.ok{border-color:var(--green)!important;background:#10201a!important}
+button{border:0;border-radius:12px;padding:12px 18px;margin-top:12px;background:linear-gradient(100deg,#ef9acb,#b59aff);color:#211528;font-weight:850;font-size:1rem;cursor:pointer}button:focus-visible,.chip:focus-visible{outline:3px solid white;outline-offset:3px}
+button.ghost{background:transparent;border:1px solid var(--purple);color:var(--purple);margin-right:8px}
+.choice{display:flex;gap:10px;align-items:center;padding:13px;border:1px solid #594769;border-radius:12px;background:#17131f;margin:10px 0;cursor:pointer}.choice input{accent-color:#e89acb}
+.feedback{min-height:24px;margin-top:10px;font-size:.92rem;color:var(--green)}.error{color:var(--red)}.hint{color:var(--muted);font-size:.88rem;margin:6px 0}.hidden{display:none!important}
+.stamp{display:inline-block;border:2px solid #f08eaa;color:#ffb4c6;padding:6px 12px;transform:rotate(-4deg);font-weight:950;letter-spacing:.12em}.reveal{text-align:center;background:linear-gradient(145deg,#392847,#211a30);border:1px solid var(--purple);border-radius:18px;padding:26px;margin-top:20px}
+.final{background:linear-gradient(145deg,#40304a,#201b31);border:1px solid var(--gold);text-align:center}.final h2{color:#ffe2aa;font-size:clamp(2rem,7vw,3.4rem)}.big{font-size:clamp(1.4rem,4vw,2rem);color:#ffe2aa;font-weight:900}
+footer{text-align:center;color:#998ba4;font-size:.8rem;margin-top:28px}
+/* nuevo */
+.hud{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#17121fee;border:1px solid var(--line);border-radius:14px;padding:8px 14px;backdrop-filter:blur(6px)}
+.slot{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px dashed #6b5a79;margin-right:6px;font-size:1.3rem;filter:grayscale(1) opacity(.35);transition:.3s}.slot.on{filter:none;border:1px solid var(--gold);background:#2a2033;transform:scale(1.08)}
+.stats{display:flex;gap:14px;font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:46px;padding:8px;border-radius:12px;background:#100d16;border:1px dashed #695779}.chip{margin:0;padding:8px 14px;background:#2b2238;color:var(--text);border:1px solid #695779;font-weight:650}.chip:hover{border-color:var(--pink)}
+.dial{display:flex;gap:10px;justify-content:center;margin:8px 0}.dcol{display:flex;flex-direction:column;align-items:center}.dcol button{margin:2px;padding:4px 14px;font-size:.9rem}.dcol b{font-size:2rem;width:52px;text-align:center;background:#100d16;border:1px solid var(--gold);border-radius:10px;color:var(--gold);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:#ef9acb;margin:10px 0}canvas.wave{width:100%;height:110px;background:#100d16;border:1px solid #51405f;border-radius:12px;display:block}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#2a2033;border:1px solid var(--pink);border-radius:14px;padding:10px 18px;max-width:90vw;transition:.3s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+.cards{display:grid;gap:12px}.alibi{background:#17131f;border:1px solid #51405f;border-radius:16px;padding:16px}.alibi.cleared{border-color:var(--green)}
+.ticket{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;text-align:left;background:#17131f;border:2px dashed var(--gold);border-radius:16px;padding:18px;margin:18px 0}.ticket small{display:block;color:var(--gold);font-size:.7rem;font-weight:800;letter-spacing:.1em}.ticket b{font-size:1.1rem}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media(max-width:520px){main{padding-top:10px}.panel{border-radius:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main>
+<header><div class="kicker">Escape room · expedient 002</div><h1>El regal desaparegut</h1><p class="muted">Tres sospitosos. Tres proves. Una confessió que ho canviarà tot.</p></header>
 
-  <section class="panel">
-    <div class="eyebrow">MISSION BRIEFING</div>
-    <h2>Abans de començar...</h2>
-    <p class="muted">No necessites cap coneixement especial: observa, relaciona idees i escolta. Pots demanar una pista si et quedes encallat/da. El sistema comprovarà cada resposta.</p>
-  </section>
+<div id="hud" class="hud hidden"><div><span class="slot" id="s0" title="Kuromi">🖤</span><span class="slot" id="s1" title="Jane Austen">📜</span><span class="slot" id="s2" title="NCT 127">🎧</span></div>
+<div class="stats"><span id="tm">⏱ 00:00</span><span id="hs">💡 0 pistes</span><span id="er">✖ 0 errors</span></div></div>
 
-  <section class="panel" id="panel0" aria-labelledby="t0">
-    <div class="phead"><h2 id="t0">ARCHIVE 01</h2><span class="tag" id="tag0"></span></div>
-    <div class="body" id="body0">
-      <p class="muted">Relaciona cada descripció amb el personatge correcte de <em>My Little Pony</em>. Escriu els noms en l'ordre indicat.</p>
-      <div class="grid">
-        <div class="card"><strong>01 — La DJ</strong>Porta auriculars i és coneguda per punxar música.</div>
-        <div class="card"><strong>02 — La grangera</strong>És una experta en pomes i porta barret de vaquer.</div>
-        <div class="card"><strong>03 — La princesa</strong>Està relacionada amb la nit i la lluna.</div>
-      </div>
-      <label for="pony1">Personatge 01</label><input id="pony1" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Escriu el nom...">
-      <label for="pony2">Personatge 02</label><input id="pony2" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Escriu el nom...">
-      <label for="pony3">Personatge 03</label><input id="pony3" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Escriu el nom...">
-      <div class="actions"><button class="btn" type="button" data-check="0">Validar respostes</button><button class="btn secondary" type="button" data-hint="hint0" aria-expanded="false" aria-controls="hint0">Necessito una pista</button></div>
-      <div class="hint" id="hint0" hidden>La primera també es coneix com a DJ Pon-3, la segona forma part de la família Apple, i la tercera és la germana de Celestia.</div>
-    </div>
-    <div class="feedback" id="feedback0" role="status" aria-live="polite"></div>
-    <div class="fragments" id="frag0" hidden><span class="fragment">V</span><span class="fragment">A</span><span class="fragment">L</span><span class="good">FRAGMENT RECUPERAT</span></div>
-  </section>
+<section id="intro" class="panel">
+<span class="tag danger">⚠ Cas obert</span><h2>Alerta: s'ha comès un delicte</h2>
+<p>El regal que havia de ser lliurat ha desaparegut. L'última vegada que va ser vist, estava perfectament preparat i amagat.</p>
+<p>Tres sospitosos han estat identificats. Els tres amaguen secrets i un sap on és el regal.</p>
+<div class="grid">
+<article class="suspect"><div class="symbol">🖤</div><small>SOSPITOSA 01</small><h3>Kuromi</h3><p>La rebel. Entremaliada, imprevisible i amb una petita calavera a la caputxa.</p></article>
+<article class="suspect"><div class="symbol">📜</div><small>SOSPITOSA 02</small><h3>Jane Austen</h3><p>L'estrategista. Experta en aparences, secrets, orgull i prejudicis.</p></article>
+<article class="suspect"><div class="symbol">🎧</div><small>SOSPITÓS 03</small><h3>NCT 127</h3><p>El grup misteriós. El seu nom amaga una coordenada geogràfica.</p></article></div>
+<div class="note"><strong>La teva missió:</strong> reuneix tres evidències, comprova les coartades i acusa qui creguis responsable. Cada pista i cada error compten per al teu rang final. Pots utilitzar internet.</div>
+<button onclick="begin()">Accepta el cas</button></section>
 
-  <section class="panel" id="panel1" aria-labelledby="t1">
-    <div class="phead"><h2 id="t1">ARCHIVE 02</h2><span class="tag" id="tag1"></span></div>
-    <p class="lockmsg" id="lock1">Arxiu xifrat. Recupera el fragment anterior per accedir-hi.</p>
-    <div class="body" id="body1">
-      <p class="muted">La freqüència apunta a un productor d'electrònica conegut per temes com <em>Dreamland</em> i <em>All Eyes on Me</em>. El seu nom artístic comença amb un animal astut en anglès.</p>
-      <label for="fox">Nom de l'artista</label><input id="fox" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Escriu el nom artístic...">
-      <div class="actions"><button class="btn" type="button" data-check="1">Validar artista</button><button class="btn secondary" type="button" data-hint="hint1" aria-expanded="false" aria-controls="hint1">Necessito una pista</button></div>
-      <div class="hint" id="hint1" hidden>L'animal en anglès és "Fox" i el cognom comença per "S": Fox Stevenson.</div>
-    </div>
-    <div class="feedback" id="feedback1" role="status" aria-live="polite"></div>
-    <div class="fragments" id="frag1" hidden><span class="fragment">P</span><span class="fragment">E</span><span class="fragment">R</span><span class="good">FRAGMENT RECUPERAT</span></div>
-  </section>
+<section id="game" class="panel hidden">
+<div class="tag">Expediente 002</div><p class="muted" id="stepLabel"></p><h2 id="gameTitle"></h2><p class="muted" id="gameIntro"></p>
+<div class="progress-wrap"><div class="progress" id="progress"></div></div>
+<div id="questionArea"></div>
+<div id="hintZone"><button class="ghost" id="hintBtn" type="button">💡 Demanar pista</button><div id="hintBox" aria-live="polite"></div></div>
+<div id="caseComplete" class="reveal hidden"><div class="stamp">EVIDÈNCIA ARXIVADA</div><h2 id="doneTitle"></h2><p id="doneText"></p><button id="nextBtn" onclick="nextStage()">Continuar</button></div></section>
 
-  <section class="panel" id="panel2" aria-labelledby="t2">
-    <div class="phead"><h2 id="t2">ARCHIVE 03</h2><span class="tag" id="tag2"></span></div>
-    <p class="lockmsg" id="lock2">Arxiu xifrat. Recupera el fragment anterior per accedir-hi.</p>
-    <div class="body" id="body2">
-      <p class="muted">S'han interceptat tres seqüències d'àudio dubstep: un barridatge de subgreus (<em>sweep</em>), una línia de baix oscil·lant (<em>wobble</em>) i el cop final abans del silenci. Quin concepte clau defineix el moment culminant d'aquesta estructura?</p>
-      <div class="soundrow">
-        <button class="sound" type="button" id="sound1" data-sound="1"><span class="symbol" aria-hidden="true">▶</span><strong>FASE 01</strong><small>Sub-bass sweep</small></button>
-        <button class="sound" type="button" id="sound2" data-sound="2"><span class="symbol" aria-hidden="true">▶</span><strong>FASE 02</strong><small>Wobble bass</small></button>
-        <button class="sound" type="button" id="sound3" data-sound="3"><span class="symbol" aria-hidden="true">▶</span><strong>FASE 03</strong><small>The Impact</small></button>
-      </div>
-      <p class="note">Consell: activa el so del dispositiu i baixa'n el volum si cal. Escolta com evoluciona la intensitat fins al punt clau de la cançó.</p>
-      <p class="note bad" id="audioMsg" hidden>Aquest navegador no permet reproduir l'àudio. Pots completar la prova igualment.</p>
-      <label for="bass">Paraula clau del gènere</label><input id="bass" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="Escriu la resposta...">
-      <div class="actions"><button class="btn" type="button" data-check="2">Enviar resposta</button><button class="btn secondary" type="button" data-hint="hint2" aria-expanded="false" aria-controls="hint2">Necessito una pista</button></div>
-      <div class="hint" id="hint2" hidden>És la paraula anglesa de 4 lletres que criden els fans just abans que exploti el baix: "Oh god, that ___!"</div>
-    </div>
-    <div class="feedback" id="feedback2" role="status" aria-live="polite"></div>
-    <div class="fragments" id="frag2" hidden><span class="fragment">U</span><span class="fragment">N</span><span class="good">FRAGMENT RECUPERAT</span></div>
-  </section>
+<section id="alibis" class="panel hidden"><span class="tag danger">🗂 Tauler de proves</span><h2>Descarta els innocents</h2>
+<p class="muted">Amb el que has arxivat, explica per què dos sospitosos no van poder robar el regal.</p>
+<div class="cards" id="alibiCards"></div><div id="alibiFb" class="feedback" aria-live="polite"></div><button onclick="checkAlibis()">Verificar coartades</button></section>
 
-  <section class="panel final" id="finalPanel" aria-labelledby="finalTitle" hidden>
-    <div class="stamp">ALL FILES DECRYPTED · 100%</div>
-    <h2 id="finalTitle">VAL PER UN...</h2>
-    <p>Enhorabona! Has superat la primera fase de la investigació.</p>
-    <p class="muted" style="color:#d9c9ee">Ara ja saps que no estàs davant d'un regal convencional. Tens un val, però encara no saps per a què.</p>
-    <div class="moving-bubble">L'INCÒGNITA ES RESOLDRÀ EN DUES SETMANES<br>(Regal conjunt)</div>
-    <img id="finalImg" class="final-art" src="Gemini_Generated_Image_cog4kqcog4kqcog4.jpeg" alt="Imatge final de la investigació">
-    <div class="imgfail" id="imgFail" hidden>No s'ha pogut carregar la imatge. Comprova que el fitxer «Gemini_Generated_Image_cog4kqcog4kqcog4.jpeg» és a la mateixa carpeta que aquest arxiu.</div>
-    <div class="rule"></div>
-    <p><strong>EL SEGÜENT ARXIU ESTÀ BLOQUEJAT.</strong></p>
-    <p class="keep">UNTIL THEN... KEEP YOUR EYES OPEN.</p>
-  </section>
+<section id="accusation" class="panel hidden"><span class="tag danger">⚖ Moment de la veritat</span><h2>Qui ha estat?</h2><p class="muted">Només queda una persona sense coartada. Acusa-la.</p>
+<label class="choice"><input type="radio" name="suspect" value="jane"><span>Jane Austen</span></label>
+<label class="choice"><input type="radio" name="suspect" value="nct"><span>NCT 127</span></label>
+<label class="choice"><input type="radio" name="suspect" value="kuromi"><span>Kuromi</span></label>
+<div id="accuseFeedback" class="feedback" aria-live="polite"></div><button onclick="accuse()">Confirmar acusació</button></section>
 
-  <footer>
-    THE SECRET GIFT PROJECT · CONFIDENTIAL · 001<br>
-    <button class="reset" type="button" id="resetBtn">Reiniciar la missió</button>
-  </footer>
-</div>
+<section id="confession" class="panel hidden"><div class="stamp">CULPABLE IDENTIFICADA</div><h2>KUROMI HA ESTAT DESCOBERTA!</h2>
+<p>La pantalla parpelleja. Se sent una petita rialla. Kuromi apareix i, en veure's acorralada, decideix confessar.</p>
+<div class="note"><strong>KUROMI:</strong><br><span id="kText"></span></div>
+<div id="kRiddle" class="hidden"><div class="evidence"><div class="number">ÚLTIMA CONFESSIÓ</div><p>«El regal no és una cosa que puguis guardar en una caixa. No és una cosa que puguis deixar en un prestatge.</p><p>És un lloc ple de canals, góndoles, ponts i carrerons. Un lloc on l'aigua substitueix les carreteres i on t'espera una aventura...</p><strong>Ja saps quin és?</strong></div>
+<label for="cityAnswer">Quina ciutat descriu Kuromi?</label><input id="cityAnswer" type="text" placeholder="Escriu el nom de la ciutat" autocomplete="off">
+<div id="cityFeedback" class="feedback" aria-live="polite"></div><button class="ghost" type="button" onclick="kHint()">💡 Pista de la Kuromi</button><button onclick="revealDestination()">Descobrir la destinació</button></div></section>
 
-<dialog id="confirmDlg" aria-labelledby="dlgTitle">
-  <h3 id="dlgTitle">Reiniciar la missió?</h3>
-  <p class="muted">S'esborraran tots els fragments, les respostes i el progrés. Aquesta acció no es pot desfer.</p>
-  <div class="actions"><button class="btn" type="button" id="dlgYes">Sí, reiniciar</button><button class="btn secondary" type="button" id="dlgNo">Cancel·lar</button></div>
-</dialog>
+<section id="ending" class="panel final hidden"><div class="stamp">CAS TANCAT</div><p class="big">🎉 MISSIÓ COMPLETADA 🎉</p><h2>VIATGE A VENÈCIA</h2><p>«Prepara la maleta. La propera aventura no es resoldrà amb pistes, sinó vivint-la».</p><div style="font-size:3rem;margin:12px">🛶 🇮🇹</div>
+<div class="ticket"><div><small>DESTINACIÓ</small><b>VENÈCIA</b></div><div><small>EXPEDIENT</small><b>002</b></div><div><small>RANG</small><b id="tRank"></b></div><div><small>TEMPS</small><b id="tTime"></b></div><div><small>PISTES / ERRORS</small><b id="tScore"></b></div></div>
+<p class="muted">FI DE L'EXPEDIENT 002</p><button onclick="location.reload()">Tornar a jugar</button></section>
+<footer>Un misteri preparat especialment per a tu ✦</footer></main>
+<div class="toast" id="toast" role="status"></div><canvas id="confetti"></canvas>
 
 <script>
-(function(){
-'use strict';
-var KEY='theUnknownFile.ch01.v1';
-var FIELDS=[['pony1','pony2','pony3'],['fox'],['bass']];
-var ACCEPT={
-  pony1:['vinylscratch','vinyl','djpon3','pon3'],
-  pony2:['applejack'],
-  pony3:['luna','princessluna','princesaluna'],
-  fox:['foxstevenson','fox'],
-  bass:['drop','thedrop']
-};
-var MSG_OK=[
-  'Correcte! Has recuperat el primer fragment: VAL.',
-  'Freqüència identificada. Segon fragment recuperat: PER.',
-  'BOOM! Drop identificat correctament. Últim fragment recuperat: UN.'
-];
-var MSG_BAD=[
-  'Encara no. Revisa els personatges i l’ordre de les tres descripcions.',
-  'La transmissió no coincideix. Comprova el nom de l’artista.',
-  'No és aquesta paraula. Torna a escoltar els patrons de baix i pensa en el moment clau del dubstep.'
-];
-var memStore=null; /* alternativa si localStorage no està disponible */
-var state={done:[false,false,false],ans:{}};
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().replace(/\s+/g," ");
+const S={cur:0,ev:[0,0,0],hints:0,errors:0,t0:0,timer:0,hl:{}};
+let audio,raf=0;
+function beep(f=520,d=.12,t="sine"){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type=t;o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(audio.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+d);o.stop(audio.currentTime+d)}catch(e){}}
+const good=()=>{beep(660);setTimeout(()=>beep(880),90)},bad=()=>beep(150,.25,"square");
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.i);toast.i=setTimeout(()=>t.classList.remove("show"),3200)}
+const taunts=["Kuromi: «Ja, ja! Quasi, quasi...»","Kuromi: «Aquesta no era, eh!»","Kuromi: «En Baku s'ha adormit d'esperar tant».","Kuromi: «Continua buscant, que m'ho passo bé».","Kuromi: «Ai, quina llàstima... una altra vegada!»"];
+function err(){S.errors++;bad();hud();toast(taunts[Math.floor(Math.random()*taunts.length)])}
+function typeText(el,txt,done){el.textContent="";let i=0;(function n(){el.textContent=txt.slice(0,++i);if(i<txt.length)setTimeout(n,20);else done&&done()})()}
+function show(id){["intro","game","alibis","accusation","confession","ending"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo({top:0,behavior:"smooth"})}
+function hud(){S.ev.forEach((v,i)=>$("s"+i).classList.toggle("on",!!v));$("hs").textContent="💡 "+S.hints+" pistes";$("er").textContent="✖ "+S.errors+" errors"}
+function clock(){const s=Math.floor((Date.now()-S.t0)/1000);$("tm").textContent="⏱ "+String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+const mk=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;return e};
 
-function $(id){return document.getElementById(id)}
-function key(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')}
-function matches(id,v){return ACCEPT[id].indexOf(key(v))!==-1}
-function reduced(){return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+/* Campos genéricos con validación por campo */
+function fields(box,qs,done){
+ const f=mk("div","evidence"),fb=mk("div","feedback");fb.setAttribute("aria-live","polite");
+ qs.forEach((q,i)=>{const id="f"+i+Math.random().toString(36).slice(2,5);const l=mk("label");l.textContent=q.l;l.htmlFor=id;f.appendChild(l);
+  let e;if(q.o){e=mk("select","","<option value=''>— tria una opció —</option>"+q.o.map(o=>"<option>"+o+"</option>").join(""))}else{e=mk("input");e.type="text";e.placeholder=q.p||"";e.autocomplete="off"}
+  e.id=id;q.el=e;f.appendChild(e)});
+ f.appendChild(fb);const b=mk("button");b.textContent="Comprovar evidència";
+ b.onclick=()=>{let wrong=0;qs.forEach(q=>{if(q.done)return;if(q.a.some(a=>norm(a)===norm(q.el.value))){q.done=1;q.el.disabled=true;q.el.classList.add("ok")}else{wrong++;q.el.classList.remove("shake");void q.el.offsetWidth;q.el.classList.add("shake")}});
+  if(wrong){err();fb.className="feedback error";fb.textContent=wrong+" resposta(es) incorrecta(es). Les correctes es queden fixades ✔"}else{good();done()}};
+ f.appendChild(b);box.appendChild(f);return f}
 
-/* ---------- Desat ---------- */
-function save(){
-  var raw=JSON.stringify(state);
-  try{localStorage.setItem(KEY,raw)}catch(e){memStore=raw}
-}
-function load(){
-  var raw=null;
-  try{raw=localStorage.getItem(KEY)}catch(e){}
-  if(!raw)raw=memStore;
-  if(!raw)return;
-  try{
-    var o=JSON.parse(raw);
-    if(o&&Array.isArray(o.done)){
-      /* Es manté l'ordre: una prova només és vàlida si l'anterior ho és */
-      for(var i=0;i<3;i++){state.done[i]=o.done[i]===true&&(i===0||state.done[i-1])}
-    }
-    if(o&&o.ans&&typeof o.ans==='object'){
-      Object.keys(ACCEPT).forEach(function(k){if(typeof o.ans[k]==='string')state.ans[k]=o.ans[k].slice(0,80)});
-    }
-  }catch(e){}
-}
+/* Evidencia 1: campos */
+function s1(box,done){box.appendChild(mk("div","note","«No sóc una dolenta, però admeto que m'agrada fer entremaliadures. Tinc un company que sembla sortit d'un somni estrany»."));
+ fields(box,[{l:"1. Com es diu el personatge de Sanrio que té una calavera a la caputxa?",p:"Nom del personatge",a:["kuromi"]},
+ {l:"2. Com es diu el seu company tapir?",p:"Nom del company",a:["baku"]},
+ {l:"3. Quin animal és Kuromi?",p:"Animal",a:["conill","conilla","conejo","conejita"]}],done)}
 
-/* ---------- Pintat ---------- */
-function render(){
-  var count=0;
-  for(var i=0;i<3;i++){
-    var solved=state.done[i],locked=i>0&&!state.done[i-1];
-    if(solved)count++;
-    var p=$('panel'+i);
-    p.classList.toggle('solved',solved);
-    p.classList.toggle('locked',locked);
-    $('body'+i).hidden=locked;
-    if(i>0)$('lock'+i).hidden=!locked;
-    $('tag'+i).textContent=solved?'DESXIFRAT':(locked?'BLOQUEJAT':'DISPONIBLE');
-    $('frag'+i).hidden=!solved;
-    FIELDS[i].forEach(function(id){$(id).disabled=solved});
-    var chk=p.querySelector('[data-check]'),hb=p.querySelector('[data-hint]');
-    if(chk)chk.disabled=solved||locked;
-    if(hb)hb.disabled=solved||locked;
-  }
-  $('progressBar').style.width=(count/3*100)+'%';
-  $('progress').setAttribute('aria-valuenow',count);
-  $('progressLabel').textContent=count+' de 3 arxius desbloquejats';
-  $('finalPanel').hidden=count<3;
-}
+/* Evidencia 2: palabras + autora + candado */
+function s2(box,done){
+ box.appendChild(mk("div","note","«És una veritat universalment reconeguda que un home solter en possessió d'una gran fortuna necessita una esposa»."));
+ const f=mk("div","evidence",`<label>1. Reconstrueix el títol de la novel·la tocant les paraules en ordre</label><div class="chips" id="ln" aria-label="El teu títol"></div><p class="hint">Paraules disponibles:</p><div class="chips" id="bk"></div>
+ <label for="au">2. Qui n'és l'autora?</label><input id="au" type="text" placeholder="Nom de l'autora" autocomplete="off">
+ <label>3. Obre el cadenat amb l'any de la seva primera publicació</label><div class="dial" id="dl"></div><div class="feedback" id="fb2" aria-live="polite"></div>`);
+ box.appendChild(f);
+ const words=["Sentit","prejudici","Orgull","Emma","i","Persuasió"],line=[],d=[0,0,0,0];
+ const chip=(w,fn)=>{const b=mk("button","chip");b.type="button";b.textContent=w;b.onclick=fn;return b};
+ const draw=()=>{$("ln").innerHTML="";$("bk").innerHTML="";line.forEach((w,i)=>$("ln").appendChild(chip(w,()=>{line.splice(i,1);draw()})));words.filter(w=>!line.includes(w)).forEach(w=>$("bk").appendChild(chip(w,()=>{line.push(w);draw()})))};draw();
+ const dl=$("dl"),nums=[];d.forEach((_,i)=>{const c=mk("div","dcol"),u=mk("button","","▲"),n=mk("b","","0"),m=mk("button","","▼");u.type=m.type="button";u.setAttribute("aria-label","Pujar dígit "+(i+1));m.setAttribute("aria-label","Baixar dígit "+(i+1));
+  u.onclick=()=>{d[i]=(d[i]+1)%10;n.textContent=d[i];beep(300+d[i]*30,.05)};m.onclick=()=>{d[i]=(d[i]+9)%10;n.textContent=d[i];beep(300+d[i]*30,.05)};c.append(u,n,m);dl.appendChild(c)});
+ const b=mk("button","","Comprovar evidència");
+ b.onclick=()=>{const r=[norm(line.join(" "))==="orgull i prejudici",["jane austen","austen"].includes(norm($("au").value)),d.join("")==="1813"];
+  $("fb2").textContent="Títol "+(r[0]?"✔":"✖")+" · Autora "+(r[1]?"✔":"✖")+" · Cadenat "+(r[2]?"✔":"✖");
+  if(r.every(Boolean)){$("fb2").className="feedback";good();done()}else{$("fb2").className="feedback error";err()}};
+ f.appendChild(b)}
 
-function setFeedback(i,msg,good){
-  var el=$('feedback'+i);
-  el.textContent=msg;
-  el.className='feedback '+(good?'good':'bad');
-}
+/* Evidencia 3: sintonizador de radio */
+function s3(box,done){
+ box.appendChild(mk("div","note","A l'ordinador del lloc del crim hi havia un arxiu anomenat <b>127.mp3</b>. Algú ha deixat una emissió pirata: sintonitza la freqüència correcta."));
+ const r=mk("div","evidence",`<label for="fq">Freqüència: <b id="fv">100</b> · Senyal: <b id="sg">0%</b></label><canvas class="wave" id="cv" width="800" height="110"></canvas><input type="range" id="fq" min="100" max="150" value="100" aria-label="Freqüència"><p class="hint">Mou el dial fins que el senyal sigui nítid. Pista de l'arxiu: quin número porta al nom?</p>`);
+ box.appendChild(r);const q=mk("div");box.appendChild(q);
+ const cv=$("cv"),c=cv.getContext("2d");let ph=0,locked=false;
+ const loop=()=>{const v=+$("fq").value,cl=locked?1:Math.max(0,1-Math.abs(v-127)/14);ph+=.15;c.clearRect(0,0,800,110);c.strokeStyle=cl>.97?"#9fe0bf":"#ef9acb";c.lineWidth=2;c.beginPath();
+  for(let x=0;x<800;x+=3){const y=55+Math.sin(x*.03+ph)*38*cl+(Math.random()-.5)*70*(1-cl);x?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();$("sg").textContent=Math.round(cl*100)+"%";raf=requestAnimationFrame(loop)};loop();
+ $("fq").oninput=e=>{$("fv").textContent=e.target.value;beep(200+e.target.value*4,.03);
+  if(+e.target.value===127&&!locked){locked=true;e.target.disabled=true;good();toast("📡 Senyal nítid: «Des de Seül, transmetent...»");
+   fields(q,[{l:"1. Quina ciutat està aproximadament a la longitud 127° est?",p:"Nom de la ciutat",a:["seul","seoul"]},
+   {l:"2. A quin país es troba aquesta ciutat?",p:"Nom del país",a:["corea del sud","corea","corea del sur"]},
+   {l:"3. Què vol dir el 127 al nom del grup?",o:["La longitud de Seül","El nombre de membres","L'any de fundació"],a:["La longitud de Seül"]}],()=>{cancelAnimationFrame(raf);done()})}}}
 
-function solve(i){
-  if(state.done[i])return;
-  if(i>0&&!state.done[i-1])return;
-  state.done[i]=true;
-  save();
-  render();
-  setFeedback(i,MSG_OK[i],true);
-  var f=$('frag'+i);
-  f.classList.remove('pop');void f.offsetWidth;f.classList.add('pop');
-  setTimeout(function(){
-    var target;
-    if(i<2){
-      target=$('panel'+(i+1));
-      target.classList.remove('unlockfx');void target.offsetWidth;target.classList.add('unlockfx');
-    }else{
-      target=$('finalPanel');
-      target.classList.remove('reveal');void target.offsetWidth;target.classList.add('reveal');
-    }
-    target.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});
-  },1100);
-}
+const ST=[
+{t:"El rastre de la petita delinqüent",i:"A l'escena del crim s'ha trobat una petita calavera sobre un fons negre i lila. Investiga la sospitosa.",b:s1,h:["El seu nom comença per K i és de Sanrio.","El seu company és un tapir blau que es menja els somnis.","Kuromi és blanca i té orelles llargues, com les d'un conill."],dt:"Petjades amb orelles llargues",dx:"Algú amb orelles de conill ha estat a l'habitació. De moment, Kuromi no té coartada."},
+{t:"Orgull, prejudici i una carta sospitosa",i:"Entre els objectes trobats hi ha una carta amb cal·ligrafia elegant. Resol tres panys per llegir-la.",b:s2,h:["Està protagonitzada per l'Elizabeth Bennet i el senyor Darcy.","El títol té tres paraules en ordre: un sentiment, una conjunció i un altre sentiment.","Es va publicar a principis del segle XIX, el 1813."],dt:"La carta té més de 200 anys",dx:"Jane Austen va viure de 1775 a 1817. És impossible que hagi robat res recentment."},
+{t:"La coordenada 127",i:"Algú ha volgut deixar una pista musical. Sintonitza el senyal i desxifra'n l'origen.",b:s3,h:["Prova amb el número que apareix al nom del grup.","El 127 és una longitud: graus a l'est del meridià de Greenwich.","Seül és la capital de Corea del Sud."],dt:"Senyal des de l'altra punta del món",dx:"L'emissió surt de Seül, a milers de quilòmetres d'aquí. NCT 127 no ha pogut ser a l'escena del crim."}];
 
-function check(i){
-  if(state.done[i]||(i>0&&!state.done[i-1]))return;
-  var ids=FIELDS[i],ok=true,empty=false;
-  ids.forEach(function(id){
-    var el=$(id),v=el.value;
-    if(!key(v)){empty=true;ok=false;el.setAttribute('aria-invalid','true');return}
-    if(matches(id,v)){el.removeAttribute('aria-invalid')}
-    else{ok=false;el.setAttribute('aria-invalid','true')}
-  });
-  if(ok){solve(i);return}
-  setFeedback(i,empty?(ids.length>1?'Omple els tres noms abans de validar.':'Escriu una resposta abans de validar.'):MSG_BAD[i],false);
-  var p=$('panel'+i);
-  p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');
-}
+function begin(){S.t0=Date.now();S.timer=setInterval(clock,1000);$("hud").classList.remove("hidden");hud();show("game");render()}
+function render(){const e=ST[S.cur];cancelAnimationFrame(raf);$("stepLabel").textContent="Evidència "+(S.cur+1)+" de 3";$("gameTitle").textContent=e.t;$("gameIntro").textContent=e.i;
+ $("progress").style.width=(S.cur/3*100)+"%";$("caseComplete").classList.add("hidden");$("hintZone").classList.remove("hidden");$("hintBox").innerHTML="";S.hl[S.cur]=0;
+ const a=$("questionArea");a.classList.remove("hidden");a.innerHTML="";e.b(a,()=>{S.ev[S.cur]=1;hud();$("progress").style.width=((S.cur+1)/3*100)+"%";a.classList.add("hidden");$("hintZone").classList.add("hidden");
+  $("doneTitle").textContent=e.dt;$("doneText").textContent=e.dx;$("nextBtn").textContent=S.cur<2?"Següent evidència":"Anar al tauler de proves";$("caseComplete").classList.remove("hidden")})}
+function nextStage(){S.cur++;if(S.cur<3)render();else{buildAlibis();show("alibis")}}
+$("hintBtn").onclick=()=>{const h=ST[S.cur].h,n=S.hl[S.cur];if(n>=h.length){toast("No queden més pistes per a aquesta evidència.");return}S.hl[S.cur]=n+1;S.hints++;hud();$("hintBox").appendChild(mk("p","hint","💡 "+h[n]))};
 
-/* ---------- Àudio (Web Audio API) ---------- */
-var actx=null,audioBroken=false;
-function getCtx(){
-  if(audioBroken)return null;
-  try{
-    if(!actx){
-      var AC=window.AudioContext||window.webkitAudioContext;
-      if(!AC){audioBroken=true;return null}
-      actx=new AC();
-    }
-    if(actx.state==='suspended'&&actx.resume)actx.resume();
-    return actx;
-  }catch(e){audioBroken=true;return null}
-}
-function play(n){
-  var btn=$('sound'+n);
-  var c=getCtx();
-  if(!c){$('audioMsg').hidden=false;return}
-  try{
-    var t=c.currentTime+0.02,o=c.createOscillator(),g=c.createGain(),dur;
-    if(n===1){
-      dur=0.9;
-      o.type='sine';
-      o.frequency.setValueAtTime(40,t);
-      o.frequency.exponentialRampToValueAtTime(180,t+0.8);
-      g.gain.setValueAtTime(0.001,t);
-      g.gain.linearRampToValueAtTime(0.25,t+0.1);
-      g.gain.exponentialRampToValueAtTime(0.001,t+dur);
-      o.connect(g);
-    }else if(n===2){
-      dur=1.0;
-      var f=c.createBiquadFilter(),lfo=c.createOscillator(),depth=c.createGain();
-      o.type='sawtooth';
-      o.frequency.setValueAtTime(55,t);
-      f.type='lowpass';f.Q.value=6;
-      f.frequency.setValueAtTime(450,t);
-      lfo.type='sine';lfo.frequency.setValueAtTime(5,t);
-      depth.gain.setValueAtTime(380,t);
-      lfo.connect(depth);depth.connect(f.frequency);
-      g.gain.setValueAtTime(0.001,t);
-      g.gain.linearRampToValueAtTime(0.16,t+0.05);
-      g.gain.exponentialRampToValueAtTime(0.001,t+dur);
-      o.connect(f);f.connect(g);
-      lfo.start(t);lfo.stop(t+dur+0.05);
-    }else{
-      dur=0.5;
-      o.type='square';
-      o.frequency.setValueAtTime(120,t);
-      o.frequency.exponentialRampToValueAtTime(30,t+0.4);
-      g.gain.setValueAtTime(0.22,t);
-      g.gain.exponentialRampToValueAtTime(0.001,t+dur);
-      o.connect(g);
-    }
-    g.connect(c.destination);
-    o.start(t);o.stop(t+dur+0.05);
-    btn.classList.add('played','playing');
-    setTimeout(function(){btn.classList.remove('playing')},dur*1000);
-  }catch(e){audioBroken=true;$('audioMsg').hidden=false}
-}
+/* Coartadas */
+const AL=[{n:"📜 Jane Austen",o:["Va néixer el 1775 i va morir el 1817","Estava cantant a Seül","Li fan por les góndoles"],a:"Va néixer el 1775 i va morir el 1817"},
+{n:"🎧 NCT 127",o:["Només canten en anglès","Emeten des de Seül, a milers de quilòmetres","Són massa per cabre a l'habitació"],a:"Emeten des de Seül, a milers de quilòmetres"}];
+function buildAlibis(){const c=$("alibiCards");c.innerHTML="";AL.forEach((x,i)=>{const d=mk("div","alibi","<h3>"+x.n+"</h3><label for='al"+i+"'>Per què és innocent?</label>");const s=mk("select","","<option value=''>— tria la coartada —</option>"+x.o.map(o=>"<option>"+o+"</option>").join(""));s.id="al"+i;d.appendChild(s);c.appendChild(d);x.el=s;x.box=d})}
+function checkAlibis(){let w=0;AL.forEach(x=>{if(x.el.value===x.a){x.el.disabled=true;x.el.classList.add("ok");x.box.classList.add("cleared")}else w++});
+ if(w){err();$("alibiFb").className="feedback error";$("alibiFb").textContent="Alguna coartada no se sosté. Repassa el que has arxivat."}else{good();show("accusation")}}
 
-/* ---------- Reinici ---------- */
-function reset(){
-  state={done:[false,false,false],ans:{}};
-  try{localStorage.removeItem(KEY)}catch(e){}
-  memStore=null;
-  Object.keys(ACCEPT).forEach(function(id){var el=$(id);el.value='';el.removeAttribute('aria-invalid')});
-  for(var i=0;i<3;i++){
-    setFeedback(i,'',true);
-    $('frag'+i).classList.remove('pop');
-    $('panel'+i).classList.remove('unlockfx','shake');
-    var h=$('hint'+i);h.hidden=true;
-    var hb=document.querySelector('[data-hint="hint'+i+'"]');hb.setAttribute('aria-expanded','false');
-  }
-  [1,2,3].forEach(function(n){$('sound'+n).classList.remove('played','playing')});
-  $('finalPanel').classList.remove('reveal');
-  render();
-  window.scrollTo({top:0,behavior:reduced()?'auto':'smooth'});
-}
+function accuse(){const s=document.querySelector('input[name="suspect"]:checked'),fb=$("accuseFeedback");
+ if(!s){fb.className="feedback error";fb.textContent="Selecciona un dels sospitosos abans de confirmar.";return}
+ if(s.value!=="kuromi"){err();fb.className="feedback error";fb.textContent="Aquesta persona té coartada. Pensa en qui es va quedar sense.";return}
+ good();show("confession");typeText($("kText"),"«JA, JA, JA... M'heu pillat! Sí, he estat jo. Però no volia robar-te el regal. Volia assegurar-me que no descobriries la sorpresa massa aviat».",()=>$("kRiddle").classList.remove("hidden"))}
 
-/* ---------- Esdeveniments ---------- */
-document.querySelectorAll('[data-check]').forEach(function(b){
-  b.addEventListener('click',function(){check(parseInt(b.getAttribute('data-check'),10))});
-});
-document.querySelectorAll('[data-hint]').forEach(function(b){
-  b.addEventListener('click',function(){
-    var h=$(b.getAttribute('data-hint'));
-    h.hidden=!h.hidden;
-    b.setAttribute('aria-expanded',h.hidden?'false':'true');
-  });
-});
-document.querySelectorAll('[data-sound]').forEach(function(b){
-  b.addEventListener('click',function(){play(parseInt(b.getAttribute('data-sound'),10))});
-});
-Object.keys(ACCEPT).forEach(function(id){
-  var el=$(id);
-  el.addEventListener('input',function(){
-    el.removeAttribute('aria-invalid');
-    state.ans[id]=el.value.slice(0,80);
-    save();
-  });
-  el.addEventListener('keydown',function(e){
-    if(e.key==='Enter'){
-      e.preventDefault();
-      var btn=el.closest('.panel').querySelector('[data-check]');
-      if(btn&&!btn.disabled)btn.click();
-    }
-  });
-});
+const KH=["És una ciutat d'Itàlia.","El seu nom comença per V.","Té set lletres i l'anomenen «la ciutat dels canals»."];let ki=0;
+function kHint(){if(ki>=KH.length){toast("Kuromi: «Ja no et dono més pistes».");return}S.hints++;hud();$("cityFeedback").className="feedback";$("cityFeedback").textContent="💡 "+KH[ki++]}
+function revealDestination(){const a=norm($("cityAnswer").value),fb=$("cityFeedback");
+ if(["venecia","venice","venezia"].includes(a)){good();endGame()}else{err();fb.className="feedback error";fb.textContent="No és aquesta ciutat. Pensa en góndoles, canals i ponts italians."}}
+$("cityAnswer").addEventListener("keydown",e=>{if(e.key==="Enter")revealDestination()});
 
-var dlg=$('confirmDlg');
-$('resetBtn').addEventListener('click',function(){
-  if(dlg&&typeof dlg.showModal==='function'){dlg.showModal()}
-  else if(window.confirm('Reiniciar la missió? S\'esborrarà tot el progrés.')){reset()}
-});
-$('dlgYes').addEventListener('click',function(){dlg.close();reset()});
-$('dlgNo').addEventListener('click',function(){dlg.close()});
-
-var img=$('finalImg');
-function imgFail(){img.hidden=true;$('imgFail').hidden=false}
-img.addEventListener('error',imgFail);
-if(img.complete&&img.naturalWidth===0&&img.getAttribute('src'))imgFail();
-
-/* ---------- Inici ---------- */
-load();
-Object.keys(ACCEPT).forEach(function(id){if(state.ans[id])$(id).value=state.ans[id]});
-render();
-for(var i=0;i<3;i++){if(state.done[i])setFeedback(i,'',true)}
-})();
-</script>
-</body>
-</html>
+function endGame(){clearInterval(S.timer);const sc=S.hints+S.errors,s=Math.floor((Date.now()-S.t0)/1000);
+ $("tRank").textContent=sc<=3?"⭐⭐⭐ Llegenda detectivesca":sc<=8?"⭐⭐ Estrella de la investigació":"⭐ Investigació tenaç";
+ $("tTime").textContent=Math.floor(s/60)+" min "+s%60+" s";$("tScore").textContent=S.hints+" / "+S.errors;$("hud").classList.add("hidden");show("ending");confetti()}
+function confetti(){const cv=$("confetti"),c=cv.getContext("2d");cv.width=innerWidth;cv.height=innerHeight;const cols=["#ef9acb","#b59aff","#f2d69a","#9fe0bf"];
+ const p=Array.from({length:140},()=>({x:Math.random()*cv.width,y:-Math.random()*cv.height,r:3+Math.random()*5,v:2+Math.random()*3,c:cols[Math.floor(Math.random()*4)],w:Math.random()*6}));let f=0;
+ (function a(){c.clearRect(0,0,cv.width,cv.height);p.forEach(q=>{q.y+=q.v;q.x+=Math.sin(q.w+=.05)*1.5;c.fillStyle=q.c;c.fillRect(q.x,q.y,q.r,q.r*1.6)});if(++f<320)requestAnimationFrame(a);else c.clearRect(0,0,cv.width,cv.height)})()}
+</script></body></html>
